@@ -3,6 +3,13 @@
   "name": "ROOT Blocker: Egoist Mode",
   "version": "0.0.1",
   "description": "Domina tu enfoque. Bloquea distracciones, reclama tu tiempo.",
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["js/content.js"],
+      "css": ["styles/content.css"]
+    }
+  ],
   "permissions": [
     "declarativeNetRequest",
     "storage",
@@ -18,5 +25,6 @@
   },
   "background": {
     "service_worker": "js/background.js"
-  }
+  },
+  "options_page": "options/options.html"
 }

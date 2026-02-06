@@ -1,0 +1,31 @@
+#root-blocker-widget {
+    display: none;
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 999999;
+    background: rgba(10, 10, 10, 0.9);
+    color: #0088ff;
+    padding: 10px 15px;
+    border: 1px solid #0088ff;
+    border-radius: 8px;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    cursor: move;
+    user-select: none;
+    box-shadow: 0 0 15px rgba(0, 136, 255, 0.3);
+}
+
+#root-blocker-widget.active {
+    display: block;
+    opacity: 0.3; /* Un poco más visible para que sepas dónde está */
+    pointer-events: auto; /* ¡VITAL! El mouse debe poder detectarlo */
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    cursor: grab;
+}
+
+#root-blocker-widget.active:hover{
+    opacity: 1;
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(0, 136, 255, 0.6);
+}

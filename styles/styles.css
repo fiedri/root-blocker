@@ -4,11 +4,11 @@ body {
     color: #e0e0e0;
     font-family: 'Courier New', Courier, monospace;
     margin: 0;
-    padding: 20px;
-    border: 1px solid #333;
+    border: 3px solid #333;
 }
 
 .container {
+    padding: 20px;
     display: flex;
     flex-direction: column;
     gap: 15px;
@@ -94,6 +94,11 @@ button:hover {
     font-size: 2rem;
     font-weight: bold;
     color: #ff0044;
+}
+
+.footer{
+  width: 100%;
+  border: 1px solid red;  
 }
 
 .hidden { display: none; }

@@ -21,23 +21,31 @@ document.getElementById('start-btn').addEventListener('click', () => {
         alert('Please enter a valid URL and time duration.');
         return;
     }
-    statusContainer.classList.remove('hidden');
+    
 
     if (minutes > 0) {
+        statusContainer.classList.remove('hidden');
+        const statusText = statusContainer.querySelector('p');
+        const now = Date.now();
+        const unlockTime = now + (minutes * 60000);
+        const mins = Math.floor((unlockTime - now) / 60000);
+        const secs = Math.floor(((unlockTime - now) % 60000) / 1000);
+        statusText.innerText = `TIEMPO RESTANTE: ${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
         // Guardamos la configuración en el storage del navegador
         chrome.storage.local.set({
-            unlockTime: Date.now() + (minutes * 60000),
+            unlockTime: unlockTime,
             targetUrl: url
         }, () => {
             // Enviamos un mensaje al background para que active el temporizador
             chrome.runtime.sendMessage({ action: "startTimer", duration: minutes });
-            
             alert(`MODO EGOÍSTA: ${url} desbloqueado por ${minutes} minutos. Luego, será ELIMINADO.`);
+            
             window.close(); // Cerramos el popup para volver al enfoque
         });
     } else {
         alert("¡ERROR! Define un objetivo y un tiempo válidos.");
     }
+
 })
 
 document.getElementById('reset-btn').addEventListener('click', () => {
