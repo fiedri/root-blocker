@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="../styles/styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">ROOT <span>BLOCKER</span></h1>
+        <p class="subtitle">MODO EGOÍSTA ACTIVO</p>
+        
+        <div class="input-group">
+            <label>DOMINIO A BLOQUEAR</label>
+            <input type="text" id="url" placeholder="ej. facebook.com">
+        </div>
+
+        <div class="input-group">
+            <label>TIEMPO DE GRACIA (MIN)</label>
+            <input type="number" id="minutes" value="15" min="1">
+        </div>
+        <div class="btn-container">
+            <button id="start-btn">ACTIVAR CONTROL</button>
+            <button id="reset-btn">RESET</button>
+        </div>
+
+        <div id="status-container" class="hidden">
+            <p>TIEMPO RESTANTE:</p>
+            <div id="timer">00:00</div>
+        </div>
+    </div>
+    <script src="../js/popup.js" defer></script>
+</body>
+</html>
