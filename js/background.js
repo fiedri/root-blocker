@@ -73,6 +73,20 @@ chrome.alarms.onAlarm.addListener((alarm) => {
     if (alarm.name === "reblockAlarm") {
         chrome.declarativeNetRequest.updateDynamicRules({
             removeRuleIds: [ALLOW_RULE_ID]
+        }, ()=>{
+            console.log('Tiempo agotado. Reactivando protocolos de bloqueo')
+            chrome.storage.local.get(['targetUrl'], (data)=>{
+                if(data.targetUrl){
+                    chrome.tabs.query({}, (tabs)=>{
+                        tabs.forEach(tab=>{
+                            if(tab.url && tab.url.includes(data.targetUrl)){
+                                chrome.tabs.reload(tab.id)
+                            }
+                        })
+                    })
+                }
+                chrome.storage.local.remove(['unlockTime', 'targetUrl']);
+            })
         });
     }
 });

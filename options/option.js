@@ -1,76 +1,94 @@
 const domainListElement = document.getElementById('domains-ul');
+const keywordListElement = document.getElementById('keywords-ul');
 
-domainListElement.addEventListener('click', (event) => {
+domainListElement.addEventListener('click', eventListenerList)
+keywordListElement.addEventListener('click', eventListenerList)
+
+function eventListenerList(event){
     if (event.target.classList.contains('remove-btn')) {
         const li = event.target.closest('li');
-        let domain = li.firstChild.textContent.trim(); 
+        let keyword = li.firstChild.textContent.trim(); 
  
-        if(confirm(`¿Estás seguro de que quieres dejar de bloquear ${domain}?`)){
+        if(confirm(`¿Estás seguro de que quieres dejar de bloquear ${keyword}?`)){
             li.remove();
-            deleteFromStorage(domain);
-            alert(`El dominio ${domain} ha sido eliminado de la lista.`);
+            deleteFromStorage('blockedKeyword',keyword);
+            alert(`${keyword} ha sido eliminado de la lista.`);
         }
     }
-});
-
-function deleteFromStorage(domain) {
-    chrome.storage.local.get({ blockedDomains: [] }, (data) => {
-        const domains = data.blockedDomains.filter((value) => value !== domain);
+}
+function deleteFromStorage(key, itemTodelete) {
+    chrome.storage.local.get({ [key]: [] }, (data) => {
+        const filteredList = data[key].filter((value) => value !== domain);
         
-        chrome.storage.local.set({ blockedDomains: domains }, () => {
-            console.log(`Dominio ${domain} eliminado de #ROOT.`);
+        chrome.storage.local.set({ [key]: filteredList }, () => {
+            console.log(`${itemTodelete} eliminado de #ROOT.`);
             chrome.runtime.sendMessage({ action: "updateRules" });
         });
     });
 }
 
-chrome.storage.local.get({ blockedDomains: [] }, (data) => {
-    const domains = data.blockedDomains;
+function renderLists(key, list){
+    chrome.storage.local.get({ [key]: [] }, (data) => {
+    const items = data[key];
     
-    domainListElement.innerHTML = ""; 
+    list.innerHTML = ""; 
     
-    domains.forEach((value) => {
+    items.forEach((value) => {
         let li = `<li class="list-element">${value} <button class="remove-btn">remove</button></li>`;
-        domainListElement.insertAdjacentHTML("beforeend", li);
+        list.insertAdjacentHTML("beforeend", li);
     });
 });
-
-document.getElementById('add-domain-btn').addEventListener('click', () => {
-    const domainInput = document.getElementById('domain-input');
-    const newDomain = domainInput.value.trim().toLowerCase();
-
-    if (!newDomain) {
+}
+renderLists('blockedDomains', domainListElement)
+renderLists('blockedKeyword', keywordListElement)
+function addItemtoList(input, key, list){
+    const element = document.getElementById(input);
+    const item = element.value.trim().toLowerCase()
+    if(!item){
         alert("Por favor, ingresa un dominio válido.");
         return; 
     }
-
-    chrome.storage.local.get({ blockedDomains: [] }, (data) => {
-        if (data.blockedDomains.includes(newDomain)) {
-            alert("Este dominio ya está bloqueado.");
+    chrome.storage.local.get({[key]: []}, (data)=>{
+        if(data[key].includes(item)){
+            alert("Este Item ya está bloqueado.");
             return;
         }
-
-        const updatedList = [...data.blockedDomains, newDomain];
-
-        chrome.storage.local.set({ blockedDomains: updatedList }, () => {
+        const updatedList = [...data[key], item];
+        chrome.storage.local.set({ [key] : updatedList}, ()=>{
             console.log("Lista de #ROOT actualizada.");
-            domainInput.value = "";
+            element.value = "";
             
-            let li = `<li class="list-element">${newDomain} <button class="remove-btn">remove</button></li>`;
-            domainListElement.insertAdjacentHTML("beforeend", li);
+            let li = `<li class="list-element">${item} <button class="remove-btn">remove</button></li>`;
+            list.insertAdjacentHTML("beforeend", li);
             
             chrome.runtime.sendMessage({ action: "updateRules" });
-            alert(`Dominio ${newDomain} añadido correctamente a la lista negra.`);
-        });
-    });
-});
+            alert(`${item} añadido correctamente a la lista negra.`);
+        })
+    })
+}
 
-document.getElementById('view-list-btn').addEventListener('click', () => {
+document.getElementById('add-keyword-btn').addEventListener('click', ()=>{
+    addItemtoList('keyword-input', 'blockedKeyword', keywordListElement)
+})
+
+document.getElementById('add-domain-btn').addEventListener('click', ()=>{
+    addItemtoList('domain-input', 'blockedDomains', domainListElement)
+})
+
+
+// ver lista
+document.getElementById('view-list-btn-domains').addEventListener('click', () => {
     const domainList = document.getElementById('domains-list');
     domainList.classList.toggle('hidden');
 });
 
-document.getElementById('clear-list-btn').addEventListener('click', ()=>{
+document.getElementById('view-list-btn-keyword').addEventListener('click', () => {
+    const keywordList = document.getElementById('keywords-list');
+    keywordList.classList.toggle('hidden');
+});
+
+
+document.getElementById('clear-list-btn-domains').addEventListener('click', ()=>{
     if(confirm("¿Estás seguro de que quieres vaciar TODA la lista de dominios bloqueados?")){
         domainListElement.innerHTML = ""
         chrome.storage.local.set({ blockedDomains: [] }, () => {

@@ -12,25 +12,43 @@
         <div class="title-container">
             <h1 class="title">ROOT <span>CONFIG</span></h1>
         </div>
-        <section class="domains-section">
+        <div class="section-container">
+            <section class="section">
             <h2>Dominios a bloquear</h2>
-            <hr>
+            
             <div class="input-container">
-                <input id="domain-input" type="text" placeholder="Escribe un dominio, (ej: facebook.com)">
+                <input id="domain-input" class="input" type="text" placeholder="Escribe un dominio, (ej: facebook.com)">
                 <button id="add-domain-btn" class="add-btn">Añadir dominio</button>
 
             </div>
-            <button id="view-list-btn">Ver Lista <span>></span></button>
-            <div id="domains-list" class="domains-list hidden">
-                <h3 class="list-title">Dominios bloqueados:</h3>
-              <ul id="domains-ul">
+            <button class="view-list-btn" id="view-list-btn-domains">Ver Lista <span>></span></button>
+            <div id="domains-list" class="list-container-div  hidden">
+                <h3 class="list-title">Dominio bloqueados:</h3>
+              <ul id="domains-ul" class="desordened-list">
                     <!-- <li>facebook.com <button class="remove-btn">remove</button></li>
                     <li>tiktok.com <button class="remove-btn">remove</button></li>
                    Lista de dominios se añadirá aquí  -->
                 </ul>
-                <button id="clear-list-btn" class="clear-btn">Limpiar Lista</button>
+                <button id="clear-list-btn-domains" class="clear-btn">Limpiar Lista</button>
             </div>
         </section>
+        <hr>
+        <section class="section">
+            <h2>Palabras Claves</h2>
+            <div class="input-container">
+                <input id="keyword-input" class="input" type="text" placeholder="Escribe una palabra">
+                <button id="add-keyword-btn" class="add-btn">Añadir Palabra</button>
+
+            </div>
+            <button class="view-list-btn" id="view-list-btn-keyword">Ver Lista <span>></span></button>
+            <div id="keywords-list" class="list-container-div hidden">
+            
+              <ul id="keywords-ul" class="desordened-list">
+            </ul>
+                <button id="clear-list-btn-keywords" class="clear-btn">Limpiar Lista</button>
+            </div>
+        </section>
+        </div>
     </main>
 </body>
 </html>

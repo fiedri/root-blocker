@@ -27,15 +27,15 @@ body {
     display: flex;
     justify-content: center;
     align-items: center; /* Centrado vertical y horizontal */
-    overflow:   auto; /* Evita scrolls dobles */
+    overflow:   hidden; /* Evita scrolls dobles */
 }
 
-/* 2. EL CONTENEDOR (Ahora es MASIVO) */
+/* 2. EL CONTENEDOR */
 .container {
-    width: 85%;            /* Ocupa casi toda la pantalla */
-    max-width: 1200px;     /* Límite para pantallas 4K */
+    width: 85%;
+    max-width: 1200px;
     min-width: 600px;
-    height: 85vh;          /* Altura dominante */
+    height: 85vh;   
     background: var(--bg-panel);
     border: 1px solid var(--border);
     box-shadow: 0 0 50px rgba(0, 0, 0, 0.9); /* Sombra profunda */
@@ -43,6 +43,7 @@ body {
     flex-direction: column;
     padding: 40px;
     position: relative;
+    overflow-y: auto;
 }
 
 /* Decoración estilo "Tech" en las esquinas del contenedor */
@@ -85,15 +86,20 @@ body {
     letter-spacing: 2px;
 }
 
-/* 4. SECCIONES (Layout fluido) */
-.domains-section {
-    flex: 1;
+.section-container{
     display: flex;
     flex-direction: column;
     gap: 20px;
+}
+
+/* 4. SECCIONES (Layout fluido) */
+.section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
     
     overflow: visible; 
-    position: relative; /* Para manejar z-index */
+    position: relative;
     z-index: 5;
 }
 
@@ -105,8 +111,13 @@ h2 {
     margin-bottom: 10px;
 }
 
-hr { display: none; } /* Eliminamos la línea simple, usamos bordes CSS */
-
+hr { 
+    border: none;              
+    border-top: 2px solid var(--border);
+    height: 0;                  
+    margin: 10px 0;            
+    width: 100%;               
+}
 /* 5. INPUT GIGANTE (Command Line Style) */
 .input-container {
     display: flex;
@@ -114,7 +125,7 @@ hr { display: none; } /* Eliminamos la línea simple, usamos bordes CSS */
     margin-bottom: 20px;
 }
 
-#domain-input {
+.input {
     flex: 1;
     background: var(--bg-input);
     border: 2px solid var(--border);
@@ -151,7 +162,7 @@ hr { display: none; } /* Eliminamos la línea simple, usamos bordes CSS */
 }
 
 /* 6. BOTÓN TOGGLE (Ahora es una barra de estado) */
-#view-list-btn {
+.view-list-btn {
     background: var(--bg-input);
     border: 1px solid var(--border);
     color: var(--text-muted);
@@ -173,7 +184,7 @@ hr { display: none; } /* Eliminamos la línea simple, usamos bordes CSS */
 }
 
 /* 7. LISTA EXPANSIVA (Dashboard Grid) */
-.domains-list {
+.list-container-div {
 
     
     min-height: 0; 
@@ -201,7 +212,7 @@ hr { display: none; } /* Eliminamos la línea simple, usamos bordes CSS */
     text-transform: uppercase;
 }
 
-#domains-ul {
+.desordened-list {
     height: 350px; 
     list-style: none;
     padding: 0;
