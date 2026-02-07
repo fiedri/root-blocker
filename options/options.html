@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="option.js" defer></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="container">
+        <div class="title-container">
+            <h1 class="title">ROOT <span>CONFIG</span></h1>
+        </div>
+        <section class="domains-section">
+            <h2>Dominios a bloquear</h2>
+            <hr>
+            <div class="input-container">
+                <input id="domain-input" type="text" placeholder="Escribe un dominio, (ej: facebook.com)">
+                <button id="add-domain-btn" class="add-btn">Añadir dominio</button>
+
+            </div>
+            <button id="view-list-btn">Ver Lista <span>></span></button>
+            <div id="domains-list" class="domains-list hidden">
+                <h3 class="list-title">Dominios bloqueados:</h3>
+              <ul id="domains-ul">
+                    <!-- <li>facebook.com <button class="remove-btn">remove</button></li>
+                    <li>tiktok.com <button class="remove-btn">remove</button></li>
+                   Lista de dominios se añadirá aquí  -->
+                </ul>
+                <button id="clear-list-btn" class="clear-btn">Limpiar Lista</button>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

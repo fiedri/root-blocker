@@ -64,3 +64,7 @@ document.getElementById('reset-btn').addEventListener('click', () => {
     });
     window.close();
 })
+
+document.getElementById("config-btn").addEventListener("click", () => {
+    chrome.runtime.openOptionsPage();
+})
