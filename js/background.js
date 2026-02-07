@@ -74,7 +74,14 @@ chrome.alarms.onAlarm.addListener((alarm) => {
         chrome.declarativeNetRequest.updateDynamicRules({
             removeRuleIds: [ALLOW_RULE_ID]
         }, ()=>{
-            console.log('Tiempo agotado. Reactivando protocolos de bloqueo')
+            chrome.notifications.create({
+                type: "basic",
+                iconUrl: "../images/icon48.png",
+                title: "ROOT Blocker",
+                message: "Tiempo agotado. Protocolos de bloqueo reactivados.",
+                priority: 2
+            });
+
             chrome.storage.local.get(['targetUrl'], (data)=>{
                 if(data.targetUrl){
                     chrome.tabs.query({}, (tabs)=>{
