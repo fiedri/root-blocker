@@ -18,8 +18,8 @@
 
 #root-blocker-widget.active {
     display: block;
-    opacity: 0.3; /* Un poco más visible para que sepas dónde está */
-    pointer-events: auto; /* ¡VITAL! El mouse debe poder detectarlo */
+    opacity: 0.3; 
+    pointer-events: auto; 
     transition: opacity 0.3s ease, transform 0.3s ease;
     cursor: grab;
 }

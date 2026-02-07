@@ -1,27 +1,26 @@
-const BLOCK_RULE_ID = 1
+const ALLOW_RULE_ID = 999;
 
-function disableBlocking(){
-    chrome.declarativeNetRequest.updateDynamicRules({
-        removeRuleIds: [BLOCK_RULE_ID],
-    })
-    console.log("CONTROL DESACTIVADO. Disfruta tu libertad, pero recuerda volver al entrenamiento.")
-}
+chrome.runtime.onStartup.addListener(updateBlockingRules);
+chrome.runtime.onInstalled.addListener(updateBlockingRules);
 
 function updateBlockingRules() {
     chrome.storage.local.get({ blockedDomains: [] }, (data) => {
         const rules = data.blockedDomains.map((domain, index) => ({
-            id: index + 100, // IDs únicos para cada regla
-            priority: 1,
+            id: index + 100, 
+            priority: 1, // Prioridad BAJA: Bloqueo por defecto
             action: { type: "block" },
             condition: {
-                urlFilter: domain,
+                urlFilter: `||${domain}`, // Bloquea dominio y subdominios
                 resourceTypes: ["main_frame"]
             }
         }));
 
-        // Primero eliminamos las reglas viejas y luego ponemos las nuevas
         chrome.declarativeNetRequest.getDynamicRules((oldRules) => {
-            const oldIds = oldRules.map(r => r.id);
+          
+            const oldIds = oldRules
+                .filter(r => r.id !== ALLOW_RULE_ID)
+                .map(r => r.id);
+
             chrome.declarativeNetRequest.updateDynamicRules({
                 removeRuleIds: oldIds,
                 addRules: rules
@@ -30,44 +29,50 @@ function updateBlockingRules() {
     });
 }
 
-chrome.runtime.onMessage.addListener((request, sender, sendResponse)=>{
-    if(request.action === "startTimer"){
-        chrome.declarativeNetRequest.updateDynamicRules({
-            removeRuleIds: [BLOCK_RULE_ID],
-        })
-
-        chrome.alarms.create("reblockAlarm", { delayInMinutes: request.duration })
-    }
-    if(request.action === "stopControl"){
-        disableBlocking();
-        chrome.alarms.clear("reblockAlarm");
-        sendResponse({ status: "Normalidad restaurada" });
-    }
+chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
+    
     if (request.action === "updateRules") {
         updateBlockingRules();
+        return;
     }
-})
 
-chrome.alarms.onAlarm.addListener((alarm) => {
-    if (alarm.name === "reblockAlarm") {
-        chrome.storage.local.get(["targetUrl"], (data) => {
-            if (data.targetUrl) {
-                chrome.declarativeNetRequest.updateDynamicRules({
-                    addRules: [{
-                        "id": BLOCK_RULE_ID,
-                        "priority": 1,
-                        "action": { "type": "block" },
-                        "condition": {
-                            // Usamos un filtro más agresivo para asegurar el bloqueo
-                            "urlFilter": data.targetUrl, 
-                            "resourceTypes": ["main_frame"]
-                        }
-                    }],
-                    removeRuleIds: [BLOCK_RULE_ID]
-                });
-                console.log(`DOMINIO ${data.targetUrl} BLOQUEADO. Regresa a tu entrenamiento.`);
+    if (request.action === "startTimer") {
+        const domain = request.domain;
+        
+     
+        const allowRule = {
+            id: ALLOW_RULE_ID,
+            priority: 2,
+            action: { type: "allow" },
+            condition: { 
+                urlFilter: `||${domain}`, 
+                resourceTypes: ["main_frame"] 
             }
+        }; 
+        
+    
+        chrome.declarativeNetRequest.updateDynamicRules({
+            removeRuleIds: [ALLOW_RULE_ID],
+            addRules: [allowRule]
+        }, () => {
+            if (chrome.runtime.lastError) console.error(chrome.runtime.lastError);
+            chrome.alarms.create("reblockAlarm", { delayInMinutes: request.duration });
         });
+    }
+
+    if (request.action === "stopControl") {
+        chrome.declarativeNetRequest.updateDynamicRules({
+            removeRuleIds: [ALLOW_RULE_ID]
+        });
+        chrome.alarms.clear("reblockAlarm");
+        sendResponse({status: "stopped"});
     }
 });
 
+chrome.alarms.onAlarm.addListener((alarm) => {
+    if (alarm.name === "reblockAlarm") {
+        chrome.declarativeNetRequest.updateDynamicRules({
+            removeRuleIds: [ALLOW_RULE_ID]
+        });
+    }
+});

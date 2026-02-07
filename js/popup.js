@@ -1,70 +1,112 @@
-document.addEventListener('DOMContentLoaded', async() => {
-    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-    if(tab && tab.url) {
-        try{
-            const url = new URL(tab.url);
-            const hostname = url.hostname.replace('www.', '');
-            document.getElementById('url').value = hostname;
-        }catch(e){
-            console.error('Error parsing URL:', e);
-        }
-    }
-    
-})
-
-
+const urlInput = document.getElementById('url');
+const minutesInput = document.getElementById('minutes');
 const statusContainer = document.getElementById('status-container');
+const timerDisplay = document.getElementById('timer');
+const inputsContainer = document.querySelectorAll('.input-group');
+
+let timerInterval;
+
+document.addEventListener('DOMContentLoaded', async () => {
+    chrome.storage.local.get(['unlockTime', 'targetUrl'], async (data) => {
+        const now = Date.now();
+
+        if (data.unlockTime && data.unlockTime > now) {
+            updateUIState(true); 
+            startCountdownDisplay(data.unlockTime);
+        } else {
+            const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+            if (tab && tab.url) {
+                try {
+                    const url = new URL(tab.url);
+                    const hostname = url.hostname.replace('www.', '');
+                    urlInput.value = hostname;
+                } catch (e) {
+                    console.log("URL inválida");
+                }
+            }
+        }
+    });
+});
+
 document.getElementById('start-btn').addEventListener('click', () => {
-    const url = document.getElementById('url').value.trim();
-    const minutes = parseInt(document.getElementById('minutes').value);
-    if( !url || isNaN(minutes) || minutes <= 0 ) {
-        alert('Please enter a valid URL and time duration.');
+    const url = urlInput.value.trim(); 
+    const minutes = parseInt(minutesInput.value);
+
+    if (!url || isNaN(minutes) || minutes <= 0) {
+        alert('DEFINE TU OBJETIVO CORRECTAMENTE.');
         return;
     }
-    
 
-    if (minutes > 0) {
-        statusContainer.classList.remove('hidden');
-        const statusText = statusContainer.querySelector('p');
-        const now = Date.now();
-        const unlockTime = now + (minutes * 60000);
-        const mins = Math.floor((unlockTime - now) / 60000);
-        const secs = Math.floor(((unlockTime - now) % 60000) / 1000);
-        statusText.innerText = `TIEMPO RESTANTE: ${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
-        // Guardamos la configuración en el storage del navegador
-        chrome.storage.local.set({
-            unlockTime: unlockTime,
-            targetUrl: url
-        }, () => {
-            // Enviamos un mensaje al background para que active el temporizador
-            chrome.runtime.sendMessage({ action: "startTimer", duration: minutes });
-            alert(`MODO EGOÍSTA: ${url} desbloqueado por ${minutes} minutos. Luego, será ELIMINADO.`);
-            
-            window.close(); // Cerramos el popup para volver al enfoque
+    const now = Date.now();
+    const unlockTime = now + (minutes * 60 * 1000); 
+
+    chrome.storage.local.set({
+        unlockTime: unlockTime,
+        targetUrl: url
+    }, () => {
+        // Enviamos el dominio para crear la regla de excepción
+        chrome.runtime.sendMessage({ 
+            action: "startTimer", 
+            duration: minutes, 
+            domain: url 
         });
-    } else {
-        alert("¡ERROR! Define un objetivo y un tiempo válidos.");
-    }
-
-})
+        
+        updateUIState(true);
+        startCountdownDisplay(unlockTime);
+    });
+});
 
 document.getElementById('reset-btn').addEventListener('click', () => {
-    chrome.storage.local.remove(['unlockTime', 'targetUrl'], () => {
-        chrome.runtime.sendMessage({action: "stopControl"}, (response)=>{
-            if(chrome.runtime.lastError){
-                console.error("Error comunicándose con el background:", chrome.runtime.lastError);
-                return
-            }
-            if(response && response.status){
-                console.log("Reporte del background:", response.status);
-                alert("CONTROL DESACTIVADO. Disfruta tu libertad, pero recuerda volver al entrenamiento.");
-                statusContainer.classList.add('hidden'); // Ocultamos el estado al resetear
-            }
-        })
-    });
-    window.close();
-})
+    if(confirm("El tiempo se reiniciará y volverá el bloqueo.")) {
+        clearInterval(timerInterval);
+        
+        chrome.storage.local.remove(['unlockTime', 'targetUrl'], () => {
+            chrome.runtime.sendMessage({ action: "stopControl" });
+            updateUIState(false); 
+        });
+    }
+});
 
 document.getElementById("config-btn").addEventListener("click", () => {
     chrome.runtime.openOptionsPage();
-})
+});
+
+function updateUIState(isActive) {
+    if (isActive) {
+        inputsContainer.forEach(div => div.classList.add('hidden'));
+        document.getElementById('start-btn').classList.add('hidden');
+        statusContainer.classList.remove('hidden');
+    } else {
+        inputsContainer.forEach(div => div.classList.remove('hidden'));
+        document.getElementById('start-btn').classList.remove('hidden');
+        statusContainer.classList.add('hidden');
+        timerDisplay.innerText = "00:00";
+    }
+}
+
+function startCountdownDisplay(endTime) {
+    if (timerInterval) clearInterval(timerInterval);
+
+    const update = () => {
+        const now = Date.now();
+        const diff = endTime - now;
+
+        if (diff <= 0) {
+            clearInterval(timerInterval);
+            timerDisplay.innerText = "00:00";
+            alert("TIEMPO CUMPLIDO. EL SISTEMA SE REINICIA.");
+            
+            // Limpiamos el storage local
+            chrome.storage.local.remove(['unlockTime', 'targetUrl']);
+            updateUIState(false);
+            return;
+        }
+
+        const mins = Math.floor(diff / 60000);
+        const secs = Math.floor((diff % 60000) / 1000);
+        timerDisplay.innerText = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+    };
+
+    update();
+    timerInterval = setInterval(update, 1000);
+}

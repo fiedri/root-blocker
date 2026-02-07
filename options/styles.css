@@ -1,221 +1,284 @@
 :root {
-    /* Paleta de Colores - Identidad #ROOT */
-    --bg-main: #0a0a0a;           /* Fondo profundo para enfoque total */
-    --bg-input: #151515;          /* Fondo de inputs y contenedores */
-    --color-text-main: #e0e0e0;   /* Texto base legible */
-    --color-text-muted: #888;     /* Texto secundario para no distraer */
-    --color-accent: #0088ff;      /* El azul de mando y tecnología */
-    --color-accent-glow: rgba(0, 136, 255, 0.4);
-    --color-danger: #ff0044;      /* Rojo para alertas y el fin del tiempo */
-    --border-color: #333;         /* Bordes sutiles de la jaula */
-
-    /* Tipografía y Espaciado */
-    --font-main: 'Courier New', Courier, monospace;
-    --letter-spacing-wide: 2px;
-    --border-radius: 8px;
-    --gap-standard: 15px;
-    --gap-small: 5px;
-
-    /* Gradientes y Sombras */
-    --btn-gradient: linear-gradient(45deg, #0044ff, #0088ff);
-    --shadow-accent: 0 5px 15px var(--color-accent-glow);
-    --text-shadow-accent: 0 0 10px var(--color-accent);
+    /* Identidad #ROOT - Oscuridad y Neón */
+    --bg-main: #050505;     /* Casi negro absoluto */
+    --bg-panel: #0a0a0a;    /* Panel ligeramente elevado */
+    --bg-input: #111;
+    
+    --text-main: #eee;
+    --text-muted: #666;
+    
+    --accent: #0088ff;      /* Azul Egoísta */
+    --accent-dark: #0055aa;
+    --danger: #ff0044;
+    --border: #333;
+    
+    --font: 'Courier New', Courier, monospace; /* Tipografía técnica */
+    --radius: 2px; /* Bordes duros, tecnología militar */
 }
 
-*{
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-body{
-    background: var(--bg-main);
-    color: var(--color-text-main);
-    font-family: var(--font-main);
-    height: 100vh;
-}
-.title-container{
-    text-align: center;
-    margin-bottom: var(--gap-standard);
-    border-bottom: 1px solid var(--border-color);
-    box-shadow: 0 0 10px var(--border-color);
-}
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
-.title{
-    font-size: 2em;
-    letter-spacing: var(--letter-spacing-wide);
-    padding: var(--gap-small) 0;
-}
-.title span{
-    color: var(--color-accent);
-    text-shadow: var(--text-shadow-accent);
-}
-
-section{
-    min-height: 130px;
-
-}
-
-.domains-section{
-    width: 90%;
-    margin: 0 auto;
-    padding: var(--gap-standard);
-    background: var(--bg-input);
-    border: 1px solid var(--border-color);
-    border-radius: var(--border-radius);
-    box-shadow: var(--shadow-accent);
-}
-
-.domains-section hr{
-    border: none;
-    border-top: 1px solid var(--border-color);
-    margin: var(--gap-small) 0;
-}
-
-.input-container{
-    display: flex;
-    justify-content: center;
-    margin: var(--gap-small) var(--gap-standard);
-}
-
-#domain-input{
-    width: 100%;
-    padding: var(--gap-small);
-    background: var(--bg-main);
-    border: 1px solid var(--border-color);
-    border-radius: var(--border-radius);
-    border-top-right-radius: 0;
-    border-bottom-right-radius: 0;
-    color: var(--color-text-main);
-}
-
-#domain-input::placeholder{
-    color: var(--color-text-muted);
-}
-
-#domain-input:focus{
-    outline: none;
-    border-color: var(--color-accent);
-    box-shadow: var(--shadow-accent);
-}
-
-.add-btn{
-    padding: var(--gap-small) var(--gap-standard);
-    background: var(--btn-gradient);
-    border: none;
-    border-radius: var(--border-radius);
-    border-top-left-radius: 0;
-    border-bottom-left-radius: 0;
-    color: #fff;
-    cursor: pointer;
-    box-shadow: var(--shadow-accent);
-    transition: all 0.3s ease;
-}
-
-.add-btn:hover{
-    background: linear-gradient(45deg, #0066ff, #00aaff);
-}
-
-.add-btn:active{
-    transform: scale(0.95);
-    color: black;
-}
-
-#view-list-btn{
-    margin-top: var(--gap-standard);
-    padding: var(--gap-small) var(--gap-standard);
-    background: var(--btn-gradient);
-    border: none;
-}
-
-
-.list-title{
-    margin: var(--gap-small);
-}
-
-.domains-list{
+body {
     background-color: var(--bg-main);
-    border: 1px solid var(--border-color);
-    border-radius: var(--border-radius);
-}
-
-#domains-ul{
-    background-color: #333;
-    list-style-position: inside; /* Mueve los puntos dentro del contenedor */
-    padding: 0;                  /* Elimina el padding por defecto del navegador */
-    margin: var(--gap-small) 0 0 0;
-    text-align: left;
-}
-
-#domains-ul .list-element{
+    color: var(--text-main);
+    font-family: var(--font);
+    height: 100vh;
+    width: 100vw;
     display: flex;
     justify-content: center;
-    align-items: center;
-    padding: 8px 10px;
-    border-bottom: 1px solid var(--border-color);
-    transition: all 300ms ease;
-}
-#domains-ul .list-element:hover{
-    padding-left: 5px;
-    background-color: var(--color-text-muted);
-}
-.remove-btn{
-    display: inline;
-    margin-left: auto;
-    background-color: var(--color-danger);
-    border: none;
-    padding: 3px;
-    color: var(--color-text-main);
+    align-items: center; /* Centrado vertical y horizontal */
+    overflow:   auto; /* Evita scrolls dobles */
 }
 
-.remove-btn {
-    background-color: transparent;
-    color: var(--color-danger);
-    border: 1px solid var(--color-danger);
-    padding: 4px 10px;
-    font-family: var(--font-main);
-    font-size: 0.7rem;
+/* 2. EL CONTENEDOR (Ahora es MASIVO) */
+.container {
+    width: 85%;            /* Ocupa casi toda la pantalla */
+    max-width: 1200px;     /* Límite para pantallas 4K */
+    min-width: 600px;
+    height: 85vh;          /* Altura dominante */
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.9); /* Sombra profunda */
+    display: flex;
+    flex-direction: column;
+    padding: 40px;
+    position: relative;
+}
+
+/* Decoración estilo "Tech" en las esquinas del contenedor */
+.container::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 5px;
+    background: linear-gradient(90deg, var(--accent), transparent 20%, transparent 80%, var(--accent));
+}
+
+/* 3. TÍTULO (Grande y Separado) */
+.title-container {
+    margin-bottom: 40px;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.title {
+    font-size: 3rem; /* Tamaño de Rey */
+    letter-spacing: 5px;
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 1;
+}
+
+.title span {
+    color: var(--accent);
+    text-shadow: 0 0 20px var(--accent);
+}
+
+/* Subtítulo decorativo (opcional, si quisieras añadir versión) */
+.title-container::after {
+    content: "SYSTEM_V1.0"; 
+    color: var(--border);
+    font-size: 1rem;
+    letter-spacing: 2px;
+}
+
+/* 4. SECCIONES (Layout fluido) */
+.domains-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    
+    overflow: visible; 
+    position: relative; /* Para manejar z-index */
+    z-index: 5;
+}
+
+h2 {
+    font-size: 1rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+hr { display: none; } /* Eliminamos la línea simple, usamos bordes CSS */
+
+/* 5. INPUT GIGANTE (Command Line Style) */
+.input-container {
+    display: flex;
+    height: 60px; /* Alto y fácil de cliquear */
+    margin-bottom: 20px;
+}
+
+#domain-input {
+    flex: 1;
+    background: var(--bg-input);
+    border: 2px solid var(--border);
+    border-right: none;
+    color: white;
+    font-size: 1.2rem; /* Texto grande */
+    padding: 0 20px;
+    font-family: var(--font);
+    outline: none;
+    transition: all 0.3s;
+}
+
+#domain-input:focus {
+    border-color: var(--accent);
+    background: #151515;
+    box-shadow: inset 0 0 20px rgba(0, 136, 255, 0.1);
+}
+
+.add-btn {
+    width: 200px; /* Botón ancho */
+    background: var(--accent);
+    color: black;
+    border: none;
+    font-weight: bold;
+    font-size: 1rem;
     text-transform: uppercase;
     cursor: pointer;
-    border-radius: var(--border-radius);
-    transition: all 0.2s ease;
+    transition: all 0.2s;
+}
+
+.add-btn:hover {
+    background: white;
+    box-shadow: 0 0 20px white;
+}
+
+/* 6. BOTÓN TOGGLE (Ahora es una barra de estado) */
+#view-list-btn {
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 15px 20px;
+    cursor: pointer;
+    text-align: left;
+    font-family: var(--font);
+    font-size: 0.9rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s;
+}
+
+#view-list-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    padding-left: 30px; /* Efecto de desplazamiento */
+}
+
+/* 7. LISTA EXPANSIVA (Dashboard Grid) */
+.domains-list {
+
+    
+    min-height: 0; 
+    
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    margin-top: 10px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+   
+    position: relative; 
+    z-index: 10;
+    
+
+    animation: expandPanel 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.list-title {
+    padding: 15px 20px;
+    background: #1a1a1a;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+#domains-ul {
+    height: 350px; 
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    overflow-y: auto; 
+    overflow-x: hidden;
+    border-bottom: 1px solid var(--border);
+}
+
+
+.list-element {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 25px; 
+    border-bottom: 1px solid var(--border);
+    font-size: 1.1rem; 
+    transition: background 0.2s;
+}
+
+.list-element:hover {
+    background: rgba(255, 255, 255, 0.03);
+    padding-left: 35px; 
+}
+
+
+.remove-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--danger);
+    padding: 8px 15px;
+    font-family: var(--font);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
 }
 
 .remove-btn:hover {
-    background-color: var(--color-danger);
+    background: var(--danger);
     color: white;
-    box-shadow: 0 0 8px var(--color-danger);
+    border-color: var(--danger);
+    box-shadow: 0 0 10px var(--danger);
 }
 
+
 .clear-btn {
-    width: 100%; /* Ocupa todo el ancho para mostrar autoridad */
-    margin-top: 5px;
-    background-color: transparent;
-    color: var(--color-text-muted);
-    border: 1px dashed var(--border-color);
-    padding: 10px;
-    font-family: var(--font-main);
-    font-size: 0.75rem;
-    letter-spacing: 1px;
-    text-transform: uppercase;
+    align-self: flex-end;
+    margin: 20px;
+    background: transparent;
+    border: 1px solid var(--danger);
+    color: var(--danger);
+    padding: 10px 30px;
     cursor: pointer;
-    border-radius: var(--border-radius);
-    transition: all 0.3s ease;
+    font-family: var(--font);
+    text-transform: uppercase;
+    font-weight: bold;
+    transition: 0.3s;
 }
 
 .clear-btn:hover {
-    color: var(--color-danger);
-    border: 1px solid var(--color-danger);
-    background-color: rgba(255, 0, 68, 0.05);
-    box-shadow: 0 0 10px rgba(255, 0, 68, 0.2);
-}
-
-.clear-btn:active {
-    transform: scale(0.98); /* Feedback de pulsación */
-    background-color: var(--color-danger);
-    color: white;
+    background: var(--danger);
+    color: black;
 }
 
 
-.hidden{
-    display: none;
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--bg-main); }
+::-webkit-scrollbar-thumb { 
+    background: var(--border); 
+    border: 2px solid var(--bg-main);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+.hidden { display: none; }
+
+@keyframes expandPanel {
+    from { opacity: 0; transform: scaleY(0.95); }
+    to { opacity: 1; transform: scaleY(1); }
 }
