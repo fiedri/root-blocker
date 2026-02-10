@@ -7,11 +7,17 @@
 </head>
 <body>
     <div class="container">
+        
         <h1 class="title">ROOT <span>BLOCKER</span></h1>
         <!-- <p class="subtitle">MODO  ACTIVO</p> -->
-        
-        <div class="input-group">
-            <label>DOMINIO A BLOQUEAR</label>
+        <div id="unblocked-view" class="hidden">
+            <p class="subtitle">ESTADO: <span class="state-free">LIBRE</span></p>
+            <div id="display-domain">DOMINIO.COM</div>
+            <button id="quick-block-btn">BLOQUEAR ESTE SITIO</button>
+        </div>
+        <div id="blocked-view">
+            <div class="input-group">
+            <label>DOMINIO</label>
             <input type="text" id="url" placeholder="ej. facebook.com">
         </div>
 
@@ -21,12 +27,13 @@
         </div>
         <div class="btn-container">
             <button id="start-btn">ACTIVAR CONTROL</button>
-            <button id="reset-btn">RESET</button>
+            <button id="reset-btn" class="hidden">RESET</button>
         </div>
 
         <div id="status-container" class="hidden">
             <p>TIEMPO RESTANTE:</p>
             <div id="timer">00:00</div>
+        </div>
         </div>
     </div>
     <div class="footer">

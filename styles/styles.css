@@ -133,6 +133,43 @@ button {
     animation: pulse 2s infinite;
 }
 
+#unblocked-view {
+    text-align: center;
+}
+
+.state-free {
+    color: #4FACFE;
+    font-weight: bold;
+}
+
+#display-domain {
+    font-size: 1.2rem;
+    margin: 1.5rem 0;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: var(--text-main);
+    text-transform: uppercase;
+}
+
+#quick-block-btn {
+    background: var(--danger);
+    color: white;
+    border: none;
+    padding: 12px;
+    width: 100%;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#quick-block-btn:hover {
+    filter: brightness(1.2);
+    box-shadow: 0 0 15px rgba(255, 0, 68, 0.4);
+}
+
+#quick-block-btn:active {
+    transform: scale(0.98);
+}
+
 #status-container p {
     margin: 0 0 5px 0;
     font-size: 0.7rem;

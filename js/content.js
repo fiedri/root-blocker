@@ -103,6 +103,7 @@ function checkContent(keywords) {
         return pageTitle.includes(value.toLowerCase()) ||
                pageText.includes(value.toLowerCase());
     });
+    
 
     if (found) {
         blockScreen(found);
